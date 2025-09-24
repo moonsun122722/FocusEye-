@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FocusEye - Student Attention Detector</title>
+</head>
+<body>
+  <h1>📷 FocusEye Test</h1>
+  <p>This app will open your camera and detect a face.</p>
+  
+  <!-- Video stream -->
+  <video id="camera" width="320" height="240" autoplay></video>
+  
+  <script>
+    // Ask permission to use the camera
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById('camera').srcObject = stream;
+      })
+      .catch(err => {
+        alert("Camera access denied: " + err);
+      });
+  </script>
+</body>
+</html>
